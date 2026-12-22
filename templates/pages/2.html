@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block opening %}
+  <section class="finder">
+    <div>
+      <h1>{{ t('Find your next anime') }}</h1>
+      {{ searchbar() }}
+      <div class="suggestions">
+        {% for term in (["Ван-Пис", "Наруто", "Семья шпиона"] if ru else ["One Piece", "Naruto", "Spy x Family"]) %}<a href="/2?q={{ term|urlencode }}">{{ term }}</a>{% endfor %}
+      </div>
+    </div>
+    <div class="fan" aria-hidden="true">
+      {% for id in [130003,140960,170942] %}<img src="/static/art/{{ id }}p.webp" alt="">{% endfor %}
+    </div>
+  </section>
+{% endblock %}

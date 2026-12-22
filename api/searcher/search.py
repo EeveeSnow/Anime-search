@@ -1,193 +1,148 @@
-from pprint import pprint
+"""AniList search and a small, curated home shelf."""
+from functools import lru_cache
+from html import unescape
 import json
-from bs4 import BeautifulSoup as bs
+from pathlib import Path
+import re
+from time import monotonic
+
 import requests
 
-class Search_Long():
-    # def anilist(self, name: str):
-    #     query = '''
-    #     query ($name: String) { # Define which variables will be used in the query (id)
-    #     Media (search: $name, type: ANIME) { # Insert our variables into the query arguments (id) (type: ANIME is hard-coded in the query)
-    #     idMal
-    #     description
-    #     bannerImage
-    #     tags {
-    #         name
-    #     }
-    #         title {
-    #             romaji
-    #             english
-    #             native
-    #         }
-    #     }
-    #     }
-    #     '''
 
-    #     variables = {
-    #     'name': name
-    #     }
-    #     url = 'https://graphql.anilist.co'
+QUERY = """
+query Search($q: String, $sort: [MediaSort], $page: Int, $genre: String,
+             $format: MediaFormat, $year: Int, $ids: [Int]) {
+  Page(page: $page, perPage: 24) {
+    pageInfo { hasNextPage }
+    media(type: ANIME, isAdult: false, search: $q, sort: $sort, idMal_in: $ids,
+          genre: $genre, format: $format, seasonYear: $year) {
+      id idMal title { english romaji native }
+      description(asHtml: false) format episodes startDate { year }
+      averageScore genres coverImage { extraLarge large } bannerImage
+      externalLinks { site type url isDisabled }
+      trailer { id site }
+      studios(isMain: true) { nodes { name } }
+    }
+  }
+}
+"""
+SORTS = {"popular": "POPULARITY_DESC", "trending": "TRENDING_DESC",
+         "score": "SCORE_DESC", "newest": "START_DATE_DESC"}
+FORMATS = {"TV": "TV", "MOVIE": "Movie", "OVA": "OVA", "ONA": "ONA",
+           "TV_SHORT": "TV short", "SPECIAL": "Special", "MUSIC": "Music"}
+GENRES = ("Action", "Adventure", "Comedy", "Drama", "Fantasy", "Horror",
+          "Mecha", "Music", "Mystery", "Psychological", "Romance", "Sci-Fi",
+          "Slice of Life", "Sports", "Supernatural", "Thriller")
 
-    #     response = requests.post(url, json={'query': query, 'variables': variables})
-    #     if response.ok:
-    #         response = response.json()['data']['Media']
-    #         tags = response["tags"][0:5]
-    #         jp_name = response["title"]["native"]
-    #         idM = response['idMal']
-    #         description = response['description']
-    #         bannerImage = response['bannerImage']
-    #         return idM, jp_name, tags, description, bannerImage
-    #     return None, None, None, None, None
 
-    # def zoroto(self, name: str):
+def normalize(item):
+    title = item["title"]
+    cover = item.get("coverImage") or {}
+    trailer = item.get("trailer") or {}
+    studios = (item.get("studios") or {}).get("nodes") or []
+    description = unescape(re.sub(r"<[^>]*>", "", item.get("description") or ""))
+    return {
+        "id": item["id"], "mal": item.get("idMal"),
+        "title": title.get("english") or title["romaji"],
+        "romaji": title.get("romaji"), "native": title.get("native"),
+        "year": (item.get("startDate") or {}).get("year"),
+        "format": item.get("format"), "episodes": item.get("episodes"),
+        "score": item.get("averageScore"), "genres": item.get("genres") or [],
+        "studio": ", ".join(s["name"] for s in studios if s.get("name")),
+        "description": description.split("(Source:")[0].strip(),
+        "cover": cover.get("extraLarge") or cover.get("large"),
+        "banner": item.get("bannerImage"),
+        "trailer": trailer.get("id") if trailer.get("site") == "youtube" else None,
+        "streams": {link["site"]: link["url"] for link in item.get("externalLinks") or []
+                    if link.get("type") == "STREAMING" and not link.get("isDisabled")
+                    and (link.get("url") or "").startswith("https://")},
+    }
 
-    #     params_zoro = {
-    #     "keyword": name, 
-    #     # "type": types_zoro[type_anime]
-    #     }
 
-    #     out = {}
-    #     out_img = {}
+SHIKI_QUERY = """
+query($search:String, $ids:String, $page:PositiveInt) {
+  animes(search:$search, ids:$ids, page:$page, limit:24) {
+    malId russian description
+  }
+}
+"""
 
-    #     # going to zoro.to
-    #     soup_zoro = bs(requests.get("https://zoro.to/search", params=params_zoro).text, "html.parser")
-    #     anime_name_zoro = soup_zoro.findAll('h3', class_='film-name')
-    #     anime_img = soup_zoro.find_all('div', class_='film-poster')
-    #     for i in range(len(anime_name_zoro)):
-    #         try:
-    #             out[anime_name_zoro[i].a["title"]] = "https://zoro.to/watch" + anime_name_zoro[i].a["href"]
-    #             out_img[anime_name_zoro[i].a["title"]] = anime_img[i].img["data-src"]
-    #         except AttributeError:
-    #             pass
-    #     return out, out_img
 
-    def animego(self, name: str):
-        out = {}
-        out_img = dict()
-        if name == "":
-            soup_animego = bs(requests.get("https://animego.org/anime?sort=a.title&direction=asc").text, "html.parser")
-            anime_link_animego = soup_animego.findAll('div', class_="h5 font-weight-normal mb-1")
-            anime_name_animego = soup_animego.findAll('div', class_='text-gray-dark-6 small mb-2')
-            anime_img_animego = soup_animego.findAll('div', class_='anime-list-lazy lazy')
-        else:
-            params_animego = {
-            "type": "small",
-            "q": name
-            }
-            soup_animego = bs(requests.get("https://animego.org/search/anime",
-             params=params_animego).text,"html.parser")
-            anime_link_animego = soup_animego.findAll('div',
-             class_='h5 font-weight-normal mb-2 card-title text-truncate')
-            anime_name_animego = soup_animego.findAll('div', class_='text-gray-dark-6 small mb-1 d-none d-sm-block')
-            anime_img_animego = soup_animego.findAll('div', class_='anime-grid-lazy lazy')
-        for i in range(len(anime_link_animego)):
+def russian_records(variables):
+    response = requests.post("https://shikimori.one/api/graphql",
+                             headers={"User-Agent": "AniScope/1.0"},
+                             json={"query": SHIKI_QUERY, "variables": variables},
+                             timeout=(3, 5))
+    response.raise_for_status()
+    records = response.json()["data"]["animes"]
+    return {int(row["malId"]): row for row in records if row.get("malId")}
+
+
+@lru_cache(maxsize=128)
+def fetch_page(query, sort, genre, media_format, year, page, time_window, russian=False):
+    """Reuse successful searches within each five-minute window."""
+    order = SORTS.get(sort, "SEARCH_MATCH" if query else "POPULARITY_DESC")
+    variables = {"q": query or None, "sort": [order], "genre": genre or None,
+                 "format": media_format or None, "year": year, "page": page}
+    cyrillic = bool(re.search("[а-яё]", query, re.I))
+    records = {}
+    if cyrillic:
+        records = russian_records({"search": query, "page": page})
+        if not records:
+            return {"items": [], "more": False, "offline": False}
+        variables.update(q=None, ids=list(records), page=1, sort=[SORTS.get(sort, "POPULARITY_DESC")])
+    # AniList treats an explicit null as a filter, unlike an omitted variable.
+    variables = {key: value for key, value in variables.items() if value is not None}
+    response = requests.post("https://graphql.anilist.co",
+                             json={"query": QUERY, "variables": variables},
+                             timeout=(3, 6))
+    response.raise_for_status()
+    payload = response.json()
+    if payload.get("errors"):
+        raise ValueError("AniList query failed")
+    result = payload["data"]["Page"]
+    items = [normalize(item) for item in result["media"]]
+    more = result["pageInfo"]["hasNextPage"]
+    if cyrillic:
+        more = len(records) == 24
+        if not sort:
+            items.sort(key=lambda item: list(records).index(item["mal"]))
+    elif russian and items:
+        ids = ",".join(str(item["mal"]) for item in items if item["mal"])
+        if ids:
             try:
-                out[anime_name_animego[i].text] = anime_link_animego[i].a["href"]
-                out_img[anime_name_animego[i].text] = anime_img_animego[i]["data-original"]
-            except AttributeError:
-                pass
-        return out, out_img
+                records = russian_records({"ids": ids})
+            except (requests.RequestException, ValueError, KeyError, TypeError):
+                pass  # Keep the original AniList records when translation is unavailable.
+    for item in items:
+        translation = records.get(item["mal"])
+        if translation:
+            item["ruTitle"] = translation.get("russian")
+            item["ruDescription"] = re.sub(r"\[/?[a-z][^\]]*\]", "", translation.get("description") or "")
+    return {"items": items, "more": more, "offline": False}
 
 
-    def CardboardBoxWallpaper(self, item, title, out_wallpaper):
-        '''Take item["images"] as item'''
-        for img in item:
-            if img["type"] == "wallpaper" and (img["height"] == 1080 and img["width"] == 1920):
-                out_wallpaper[title] = [img["source"]]
-                return(out_wallpaper)
-        return(out_wallpaper)
+def search(query, sort, genre, media_format, year, page, russian=False):
+    try:
+        return fetch_page(query, sort, genre, media_format, year, page, int(monotonic() // 300), russian)
+    except (requests.RequestException, ValueError, KeyError, TypeError):
+        if page > 1:
+            return {"error": "Could not load more titles. Try again."}, 503
+        matches = [
+            item for item in PICKS
+            if any(query.casefold() in (item[key] or "").casefold()
+                   for key in ("title", "romaji", "native", "ruTitle"))
+            and (not genre or genre in item["genres"])
+            and (not media_format or item["format"] == media_format)
+            and (not year or item["year"] == year)
+        ]
+        if sort in ("score", "newest"):
+            key = "score" if sort == "score" else "year"
+            matches.sort(key=lambda item: item[key] or 0, reverse=True)
+        return {"items": matches, "more": False, "offline": True}
 
 
-    def CardboardBoxImg(self, item, title, out_img):
-        '''Take item["images"] as item'''
-        for img in item:
-            if (img["width"] >= 200 and img["height"] >= 150 and img["width"] <= 1080 and img["height"] <= 1920) and\
-                 (img["type"] == "poster" or img["type"] == "other"):
-                out_img[title] = [img["source"]]
-                return(out_img)
-        return(out_img)
-
-
-    def CardboardBoxSup(self, cardboard_data, out, out_img, out_wallpaper) :
-        for item in cardboard_data:
-            if item["platformId"] == "crunchyroll":
-                try:
-                    out[item["title"]] = [item["link"], *out[item["title"]]]
-                except KeyError:
-                    out[item["title"]] = [item["link"]]
-                out_img = self.CardboardBoxImg(item["images"], item["title"], out_img)
-                out_wallpaper = self.CardboardBoxWallpaper(item["images"], item["title"], out_wallpaper)
-            elif item["platformId"] == "funimation" or item["platformId"] == "hidive":
-                try: 
-                    out[item["title"]] = [item["link"], *out[item["title"]]]
-                except KeyError:
-                    out[item["title"]] = [item["link"]]
-                    out_img = self.CardboardBoxImg(item["images"], item["title"], out_img)
-                    out_wallpaper = self.CardboardBoxWallpaper(item["images"], item["title"], out_wallpaper)
-            if item["otherPlatforms"] != []:
-                out, out_img, out_wallpaper = self.CardboardBoxSup(item["otherPlatforms"], out, out_img, out_wallpaper)
-        return out, out_img, out_wallpaper
-
-
-    def CardboardBox(self, name: str):
-        params_cardboard = {"page":1, "size":50,"asc": True,"search":name,"queryables":{},"mature":0}
-
-        out = {}
-        out_img = {}
-        out_wallpaper = {}
-
-        cardboard_data = requests.post("https://cba-api.index-0.com/anime", json=params_cardboard, verify=False).json()
-        out, out_img, out_wallpaper = self.CardboardBoxSup(cardboard_data["results"], out, out_img, out_wallpaper)
-        return out, out_img, out_wallpaper
-
-    # def wakanim(self, name):
-    #     params_wakanim = {
-    #         "search": name,
-    #         "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJXZWJzaXRlSWQiOiIwIiwiTGFuZ3VhZ2VJZCI6IjAiLCJDb3VudHJ5IjoiRlIiLCJMYW5ndWFnZSI6ImZyIiwiaXNzIjoid2FrYW5pbS50diIsImF1ZCI6Indha2FuaW0udHYiLCJleHAiOjE2NjAwNTc1OTIsIm5iZiI6MTY1OTg4NDc4Mn0.Lnm3R6Q-97VCRCuH2448yMqDxTDyG4XWp6Jt3MHw4R8"
-    #     }
-
-    #     out = {}
-    #     out_img = {}
-
-    #     wakanim_data = requests.get("https://apiwaka.azure-api.net/search/v2/", params=params_wakanim).json()
-    #     for item in wakanim_data["value"]:
-    #         out[item["Name"]] = "https://www.wakanim.tv/fr/v2/catalogue/show/" + item["IdShowItem"]
-    #         out_img[item["Name"]] = json.dumps(item["Image"])
-    #     return out, out_img
-
-    
-    def all(self, name: str):
-        # zoro, zoro_img = self.zoroto(name)
-        anigo, anigo_img = self.animego(name)
-        cardboard, cardboard_img, cardboard_wallpaper = self.CardboardBox(name)
-        # wakanim, wakanim_img = self.wakanim(name)
-        merged = {}
-        merged_img = {}
-        special_inf = {}
-        for item in cardboard.keys():
-            merged[item] = cardboard[item]
-            merged_img[item] = cardboard_img[item]
-        # for item in wakanim.keys():
-        #     try:
-        #         merged[item] = [wakanim[item], *merged[item]]
-        #     except KeyError:
-        #         merged[item] = [wakanim[item]]
-        #         merged_img[item] = [wakanim_img[item]]
-        for item in anigo.keys():
-            try:
-                merged[item] = [anigo[item], *merged[item]]
-            except KeyError:
-                merged[item] = [anigo[item]]
-                merged_img[item] = [anigo_img[item]]
-        # for item in zoro.keys():
-        #     try:
-        #         merged[item] = [zoro[item], *merged[item]]
-        #     except KeyError:
-        #         merged[item] = [zoro[item]]
-        #         merged_img[item] = [zoro_img[item]]
-        # merged = dict(sorted(merged.items()))
-        # merged_img = dict(sorted(merged_img.items()))
-        return merged, merged_img, cardboard_wallpaper
-            
-# test = Search_Long()
-# pprint(test.CardboardBox("One Piece"))
+PICKS = json.loads(Path(__file__).with_name("picks.json").read_text(encoding="utf-8"))
+RU_PICKS = json.loads(Path(__file__).with_name("picks_ru.json").read_text(encoding="utf-8"))
+for pick in PICKS:
+    pick["ruTitle"], pick["ruDescription"] = RU_PICKS[str(pick["id"])]

@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block opening %}
+  <section class="panels opening" aria-label="{{ t('Featured titles') }}">
+    {% for idx in [2,6,4] %}
+    {% set anime = picks[idx] %}
+    <button data-open="{{ anime.id }}">
+      <img src="{{ anime.banner }}" alt="">
+      <strong>{{ anime.ruTitle if ru else anime.title }}</strong>
+    </button>
+    {% endfor %}
+  </section>
+{% endblock %}

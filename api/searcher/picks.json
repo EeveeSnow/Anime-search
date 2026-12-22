@@ -1,0 +1,671 @@
+[
+  {
+    "id": 113415,
+    "mal": 40748,
+    "title": "Jujutsu Kaisen",
+    "romaji": "Jujutsu Kaisen",
+    "native": "呪術廻戦",
+    "year": 2020,
+    "format": "TV",
+    "episodes": 24,
+    "score": 84,
+    "genres": [
+      "Action",
+      "Drama",
+      "Supernatural"
+    ],
+    "studio": "MAPPA",
+    "description": "A high school student swallows a cursed relic to save his friends and enters a hidden world of jujutsu sorcerers.",
+    "cover": "/static/art/113415p.webp",
+    "banner": "/static/art/113415b.webp",
+    "trailer": "RIyb52EMx8c",
+    "streams": {
+      "Crunchyroll": "https://www.crunchyroll.com/jujutsu-kaisen",
+      "Netflix": "https://www.netflix.com/title/81278456",
+      "iQ": "https://www.iq.com/album/igc33vhvex",
+      "Bilibili TV": "https://www.bilibili.tv/media/37738",
+      "YouTube": "https://youtube.com/playlist?list=PLxSscENEp7JisDU6GAJuyNpVwDvCm-f3J",
+      "Hulu": "https://www.hulu.com/series/jujutsu-kaisen-382ec8bf-3650-4cde-94db-ecd18665f9e0"
+    }
+  },
+  {
+    "id": 151807,
+    "mal": 52299,
+    "title": "Solo Leveling",
+    "romaji": "Ore dake Level Up na Ken",
+    "native": "俺だけレベルアップな件",
+    "year": 2024,
+    "format": "TV",
+    "episodes": 12,
+    "score": 80,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "studio": "A-1 Pictures",
+    "description": "After a dungeon raid goes terribly wrong, the weakest hunter in the world gains the power to level up.",
+    "cover": "/static/art/151807p.webp",
+    "banner": "/static/art/151807b.webp",
+    "trailer": "HkIKAnwLZCw",
+    "streams": {
+      "Crunchyroll": "https://www.crunchyroll.com/solo-leveling",
+      "Bilibili TV": "https://www.bilibili.tv/en/media/2097863",
+      "Netflix": "https://www.netflix.com/watch/81748512",
+      "Amazon Prime Video": "https://www.primevideo.com/detail/Solo-Leveling/0PBBLSIQOPO9EUYQ4CY4U9CPFD"
+    }
+  },
+  {
+    "id": 171018,
+    "mal": 57334,
+    "title": "DAN DA DAN",
+    "romaji": "Dandadan",
+    "native": "ダンダダン",
+    "year": 2024,
+    "format": "TV",
+    "episodes": 12,
+    "score": 83,
+    "genres": [
+      "Action",
+      "Comedy",
+      "Drama",
+      "Romance",
+      "Sci-Fi",
+      "Supernatural"
+    ],
+    "studio": "Science SARU",
+    "description": "Momo believes in ghosts. Okarun believes in aliens. A bet to prove each other wrong brings both crashing into their lives.",
+    "cover": "/static/art/171018p.webp",
+    "banner": "/static/art/171018b.webp",
+    "trailer": "rJo1MnsuxyY",
+    "streams": {
+      "Crunchyroll": "https://www.crunchyroll.com/series/GG5H5XQ0D/dan-da-dan",
+      "Netflix": "https://www.netflix.com/title/81736884",
+      "Hulu": "https://www.hulu.com/series/bad0bb31-0fa5-4a69-b9a5-5e5ed5032a48",
+      "iQ": "https://www.iq.com/album/115u6ibs611",
+      "YouTube": "https://www.youtube.com/playlist?list=PLwLSw1_eDZl2OF_CmbcBOUk_216rwS1wD",
+      "Niconico Video": "https://ch.nicovideo.jp/anime-dandadan"
+    }
+  },
+  {
+    "id": 101922,
+    "mal": 38000,
+    "title": "Demon Slayer: Kimetsu no Yaiba",
+    "romaji": "Kimetsu no Yaiba",
+    "native": "鬼滅の刃",
+    "year": 2019,
+    "format": "TV",
+    "episodes": 26,
+    "score": 82,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama",
+      "Fantasy",
+      "Supernatural"
+    ],
+    "studio": "ufotable",
+    "description": "Tanjiro sets out to become a demon slayer and find a way to turn his sister Nezuko back into a human.",
+    "cover": "/static/art/101922p.webp",
+    "banner": "/static/art/101922b.webp",
+    "trailer": "6vMuWuWlW4I",
+    "streams": {
+      "Crunchyroll": "https://www.crunchyroll.com/demon-slayer-kimetsu-no-yaiba",
+      "Hulu": "https://www.hulu.com/demon-slayer-kimetsu-no-yaiba",
+      "Netflix": "https://www.netflix.com/title/81091393"
+    }
+  },
+  {
+    "id": 21,
+    "mal": 21,
+    "title": "One Piece",
+    "romaji": "ONE PIECE",
+    "native": "ONE PIECE",
+    "year": 1999,
+    "format": "TV",
+    "episodes": null,
+    "score": 87,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Fantasy"
+    ],
+    "studio": "Toei Animation",
+    "description": "Monkey D. Luffy gathers a crew and sails the Grand Line in search of the treasure that will make him King of the Pirates.",
+    "cover": "/static/art/21p.webp",
+    "banner": "/static/art/21b.webp",
+    "trailer": null,
+    "streams": {
+      "Netflix": "https://www.netflix.com/title/80107103",
+      "Bilibili TV": "https://www.bilibili.tv/media/37976",
+      "iQ": "https://www.iq.com/album/1bk9icvr331",
+      "WeTV": "https://wetv.vip/en/play/tnfk3rniubz3m8o",
+      "YouTube": "https://www.youtube.com/@OnePieceOfficialENG",
+      "Hoopla": "https://www.hoopladigital.com/series/one-piece/14153295320"
+    }
+  },
+  {
+    "id": 16498,
+    "mal": 16498,
+    "title": "Attack on Titan",
+    "romaji": "Shingeki no Kyojin",
+    "native": "進撃の巨人",
+    "year": 2013,
+    "format": "TV",
+    "episodes": 25,
+    "score": 85,
+    "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery"
+    ],
+    "studio": "WIT STUDIO",
+    "description": "When a Titan breaches the walls of his hometown, Eren vows to take back the world beyond them.",
+    "cover": "/static/art/16498p.webp",
+    "banner": "/static/art/16498b.webp",
+    "trailer": "LHtdKWJdif4\t",
+    "streams": {
+      "Adult Swim": "https://www.adultswim.com/videos/attack-on-titan",
+      "iQ": "https://www.iq.com/album/xq12ps94l5",
+      "YouTube": "https://www.youtube.com/playlist?list=PLMvWCsColKaM"
+    }
+  },
+  {
+    "id": 127230,
+    "mal": 44511,
+    "title": "Chainsaw Man",
+    "romaji": "Chainsaw Man",
+    "native": "チェンソーマン",
+    "year": 2022,
+    "format": "TV",
+    "episodes": 12,
+    "score": 83,
+    "genres": [
+      "Action",
+      "Drama",
+      "Horror",
+      "Supernatural"
+    ],
+    "studio": "MAPPA",
+    "description": "A young devil hunter makes a pact with his chainsaw dog and gets a second chance at an ordinary life.",
+    "cover": "/static/art/127230p.webp",
+    "banner": "/static/art/127230b.webp",
+    "trailer": "v4yLeNt-kCU",
+    "streams": {
+      "Crunchyroll": "https://crunchyroll.com/series/GVDHX8QNW",
+      "YouTube": "https://www.youtube.com/playlist?list=PLxSscENEp7JhfvHiWN-djJjCOjW8rxA6p",
+      "Hulu": "https://www.hulu.com/series/chainsaw-man-7b71b5a4-560b-4d8b-98c4-c5dee6004c21",
+      "Bilibili TV": "https://www.bilibili.tv/en/media/2069687",
+      "Disney Plus": "https://www.disneyplus.com/series/chainsaw-man/2gMK1kC3JIEh",
+      "Netflix": "https://www.netflix.com/title/81215627"
+    }
+  },
+  {
+    "id": 140960,
+    "mal": 50265,
+    "title": "Spy x Family",
+    "romaji": "SPY×FAMILY",
+    "native": "SPY×FAMILY",
+    "year": 2022,
+    "format": "TV",
+    "episodes": 12,
+    "score": 83,
+    "genres": [
+      "Action",
+      "Comedy",
+      "Slice of Life",
+      "Supernatural"
+    ],
+    "studio": "CloverWorks, WIT STUDIO",
+    "description": "A spy needs a family for his next mission. The woman he marries is an assassin and their adopted daughter can read minds.",
+    "cover": "/static/art/140960p.webp",
+    "banner": "/static/art/140960b.webp",
+    "trailer": "_VRxEEBa1XU",
+    "streams": {
+      "Netflix": "https://www.netflix.com/title/81511410",
+      "Crunchyroll": "https://www.crunchyroll.com/spy-x-family",
+      "Bilibili TV": "https://www.bilibili.tv/media/1048837/",
+      "YouTube": "https://www.youtube.com/playlist?list=PLpm1VVK4UL145WmZpHC4VMbgjCAShnb1M",
+      "Hulu": "https://www.hulu.com/series/65d158d4-443f-44c7-bd2c-eae39f6c60e9",
+      "iQ": "https://www.iq.com/album/yngqr3tli9/",
+      "Disney Plus": "https://www.disneyplus.com/series/spyfamily/fet1h9jqmrAM"
+    }
+  },
+  {
+    "id": 153518,
+    "mal": 52701,
+    "title": "Delicious in Dungeon",
+    "romaji": "Dungeon Meshi",
+    "native": "ダンジョン飯",
+    "year": 2024,
+    "format": "TV",
+    "episodes": 24,
+    "score": 85,
+    "genres": [
+      "Adventure",
+      "Comedy",
+      "Fantasy"
+    ],
+    "studio": "TRIGGER",
+    "description": "A rescue party short on supplies takes an unusual approach to surviving the dungeon. Every monster is a potential meal.",
+    "cover": "/static/art/153518p.webp",
+    "banner": "/static/art/153518b.webp",
+    "trailer": "RtpYObV4c1Y",
+    "streams": {
+      "Netflix": "https://www.netflix.com/title/81564899"
+    }
+  },
+  {
+    "id": 154587,
+    "mal": 52991,
+    "title": "Frieren: Beyond Journey’s End",
+    "romaji": "Sousou no Frieren",
+    "native": "葬送のフリーレン",
+    "year": 2023,
+    "format": "TV",
+    "episodes": 28,
+    "score": 90,
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Fantasy"
+    ],
+    "studio": "MADHOUSE",
+    "description": "After defeating the Demon King, an elven mage sets out on a new journey to understand the people she outlived.",
+    "cover": "/static/art/154587p.webp",
+    "banner": "/static/art/154587b.webp",
+    "trailer": "tR8YH0G67Rk",
+    "streams": {
+      "Crunchyroll": "https://www.crunchyroll.com/series/GG5H5XQX4/frieren-beyond-journeys-end",
+      "Bilibili TV": "https://www.bilibili.tv/en/media/2090295",
+      "YouTube": "https://www.youtube.com/playlist?list=PLwLSw1_eDZl10YPPR7qDsVf10wZfYnIMK",
+      "Netflix": "https://www.netflix.com/title/81726714",
+      "Hulu": "https://www.hulu.com/series/frieren-beyond-journeys-end-1d4725f8-06d1-43fb-a077-72143ac5502f",
+      "Amazon Prime Video": "https://www.primevideo.com/detail/0FCJEHY4FXTDVCLZ5NR9A0N42N"
+    }
+  },
+  {
+    "id": 20,
+    "mal": 20,
+    "title": "Naruto",
+    "romaji": "NARUTO",
+    "native": "NARUTO -ナルト-",
+    "year": 2002,
+    "format": "TV",
+    "episodes": 220,
+    "score": 80,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Fantasy",
+      "Supernatural"
+    ],
+    "studio": "Studio Pierrot",
+    "description": "An outcast with a powerful secret dreams of becoming the leader of his ninja village.",
+    "cover": "/static/art/20p.webp",
+    "banner": "/static/art/20b.webp",
+    "trailer": "-G9BqkgZXRA",
+    "streams": {
+      "Netflix": "https://www.netflix.com/title/70205012",
+      "Tubi TV": "https://tubitv.com/series/1622/naruto",
+      "Bilibili": "https://www.bilibili.tv/en/play/1005144",
+      "iQ": "https://www.iq.com/album/naruto-1evx2uy83ah",
+      "YouTube": "https://youtube.com/@NARUTO_BORUTO_officialchannel",
+      "Hoopla": "https://www.hoopladigital.com/television/naruto-subbed-season-1/14608874"
+    }
+  },
+  {
+    "id": 11061,
+    "mal": 11061,
+    "title": "Hunter x Hunter (2011)",
+    "romaji": "HUNTER×HUNTER (2011)",
+    "native": "HUNTER×HUNTER (2011)",
+    "year": 2011,
+    "format": "TV",
+    "episodes": 148,
+    "score": 89,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "studio": "MADHOUSE",
+    "description": "Gon leaves his island home to take the Hunter Exam and follow the trail of his missing father.",
+    "cover": "/static/art/11061p.webp",
+    "banner": "/static/art/11061b.webp",
+    "trailer": "d6kBeJjTGnY",
+    "streams": {
+      "Hulu": "https://www.hulu.com/hunter-x-hunter",
+      "Netflix": "https://www.netflix.com/title/70300472",
+      "Tubi TV": "https://tubitv.com/series/1627/hunter_x_hunter",
+      "Bilibili": "https://www.bilibili.tv/en/play/37603",
+      "YouTube": "https://youtube.com/playlist?list=PLwLSw1_eDZl2SdSro00Nvg38MQUf-5ZL8",
+      "Hoopla": "https://www.hoopladigital.com/series/hunter-x-hunter-subbed/11834349354",
+      "Amazon Prime Video": "https://www.amazon.com/Hunter-Japanese-English-Subs/dp/B0B5X87G1P"
+    }
+  },
+  {
+    "id": 1,
+    "mal": 1,
+    "title": "Cowboy Bebop",
+    "romaji": "Cowboy Bebop",
+    "native": "カウボーイビバップ",
+    "year": 1998,
+    "format": "TV",
+    "episodes": 26,
+    "score": 86,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama",
+      "Sci-Fi"
+    ],
+    "studio": "Sunrise",
+    "description": "A crew of bounty hunters drifts across the solar system, chasing criminals and trying to outrun the past.",
+    "cover": "/static/art/1p.webp",
+    "banner": "/static/art/1b.webp",
+    "trailer": "OhNwckCLzis",
+    "streams": {
+      "Amazon Prime Video": "https://www.amazon.com/gp/video/detail/B00R2KO8ZE/",
+      "Tubi TV": "https://tubitv.com/series/2052",
+      "Adult Swim": "https://www.adultswim.com/videos/cowboy-bebop",
+      "Netflix": "https://www.netflix.com/title/80001305"
+    }
+  },
+  {
+    "id": 5114,
+    "mal": 5114,
+    "title": "Fullmetal Alchemist: Brotherhood",
+    "romaji": "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+    "native": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+    "year": 2009,
+    "format": "TV",
+    "episodes": 64,
+    "score": 90,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama",
+      "Fantasy"
+    ],
+    "studio": "bones",
+    "description": "Two brothers search for the Philosopher’s Stone to recover what they lost in a forbidden alchemy experiment.",
+    "cover": "/static/art/5114p.webp",
+    "banner": "/static/art/5114b.webp",
+    "trailer": "1ac3_YdSSy0",
+    "streams": {
+      "Amazon Prime Video": "https://www.amazon.com/One-All/dp/B002T8C202/ref=sr_1_52/146-1307517-0174061?s=instant-video&rps=1&ie=UTF8&qid=1528858933&sr=1-52&refinements=p_n_theme_browse-bin%3A2650364011%2Cp_85%3A2470955011%2Cp_n_entity_type%3A14069184011%7C14069185011",
+      "Netflix": "https://www.netflix.com/title/70204981",
+      "iQ": "https://www.iq.com/album/s8lu95if3p"
+    }
+  },
+  {
+    "id": 164,
+    "mal": 164,
+    "title": "Princess Mononoke",
+    "romaji": "Mononoke-hime",
+    "native": "もののけ姫",
+    "year": 1997,
+    "format": "MOVIE",
+    "episodes": 1,
+    "score": 85,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama",
+      "Fantasy"
+    ],
+    "studio": "Studio Ghibli",
+    "description": "A cursed prince travels west and finds a forest caught between its ancient guardians and a growing ironworks.",
+    "cover": "/static/art/164p.webp",
+    "banner": "/static/art/164b.webp",
+    "trailer": "4OiMOHRDs14",
+    "streams": {
+      "Netflix": "https://www.netflix.com/title/28630857",
+      "Max": "https://www.max.com/movies/792d242d-33e5-4e85-8637-1b859d1b3dcf"
+    }
+  },
+  {
+    "id": 21519,
+    "mal": 32281,
+    "title": "Your Name.",
+    "romaji": "Kimi no Na wa.",
+    "native": "君の名は。",
+    "year": 2016,
+    "format": "MOVIE",
+    "episodes": 1,
+    "score": 86,
+    "genres": [
+      "Drama",
+      "Romance",
+      "Supernatural"
+    ],
+    "studio": "CoMix Wave",
+    "description": "A girl in a mountain town and a boy in Tokyo wake up in each other’s lives. As their connection deepens, they decide to meet.",
+    "cover": "/static/art/21519p.webp",
+    "banner": "/static/art/21519b.webp",
+    "trailer": "k4xGqY5IDBE",
+    "streams": {
+      "Netflix": "https://www.netflix.com/title/80161371",
+      "Crunchyroll": "https://www.crunchyroll.com/your-name",
+      "Amazon Prime Video": "https://www.primevideo.com/detail/0LQ7ANJUT17XBYKOFOUCQ1PORE",
+      "Max": "https://play.max.com/movie/e95b27d7-7fba-4b3b-bed9-a134dd1bc6ba"
+    }
+  },
+  {
+    "id": 199,
+    "mal": 199,
+    "title": "Spirited Away",
+    "romaji": "Sen to Chihiro no Kamikakushi",
+    "native": "千と千尋の神隠し",
+    "year": 2001,
+    "format": "MOVIE",
+    "episodes": 1,
+    "score": 86,
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Fantasy",
+      "Supernatural"
+    ],
+    "studio": "Studio Ghibli",
+    "description": "Stranded in a bathhouse for spirits, Chihiro must remember her name and find a way to bring her parents home.",
+    "cover": "/static/art/199p.webp",
+    "banner": "/static/art/199b.webp",
+    "trailer": "ByXuk9QqQkk",
+    "streams": {
+      "Netflix": "https://www.netflix.com/title/60023642",
+      "Max": "https://www.max.com/movies/00ad6746-f3f0-4f6b-b8ea-0997f5880aa5"
+    }
+  },
+  {
+    "id": 20954,
+    "mal": 28851,
+    "title": "A Silent Voice",
+    "romaji": "Koe no Katachi",
+    "native": "聲の形",
+    "year": 2016,
+    "format": "MOVIE",
+    "episodes": 1,
+    "score": 88,
+    "genres": [
+      "Drama",
+      "Romance",
+      "Slice of Life"
+    ],
+    "studio": "Kyoto Animation",
+    "description": "Years after bullying a deaf classmate, Shoya seeks her out and learns how hard it is to make amends.",
+    "cover": "/static/art/20954p.webp",
+    "banner": "/static/art/20954b.webp",
+    "trailer": "Sy4bPCuzfiQ",
+    "streams": {
+      "Netflix": "https://www.netflix.com/title/80223226"
+    }
+  },
+  {
+    "id": 106286,
+    "mal": 38826,
+    "title": "Weathering With You",
+    "romaji": "Tenki no Ko",
+    "native": "天気の子",
+    "year": 2019,
+    "format": "MOVIE",
+    "episodes": 1,
+    "score": 81,
+    "genres": [
+      "Drama",
+      "Romance",
+      "Slice of Life",
+      "Supernatural"
+    ],
+    "studio": "CoMix Wave",
+    "description": "A runaway in rain-soaked Tokyo meets a girl who can call the sun back into the sky.",
+    "cover": "/static/art/106286p.webp",
+    "banner": "/static/art/106286b.webp",
+    "trailer": "Q6iK6DjV_iE",
+    "streams": {
+      "Netflix": "https://www.netflix.com/title/81172898",
+      "Amazon Prime Video": "https://www.primevideo.com/detail/0NUC5220USWNG1K1PGLDXDEE7U/",
+      "Max": "https://www.max.com/movies/ba3f075a-bd48-4985-9e89-1469e6a7338a"
+    }
+  },
+  {
+    "id": 9253,
+    "mal": 9253,
+    "title": "Steins;Gate",
+    "romaji": "Steins;Gate",
+    "native": "シュタインズ・ゲート",
+    "year": 2011,
+    "format": "TV",
+    "episodes": 24,
+    "score": 89,
+    "genres": [
+      "Drama",
+      "Psychological",
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "studio": "WHITE FOX",
+    "description": "An experiment in a tiny Akihabara lab sends messages into the past and changes the lives of everyone involved.",
+    "cover": "/static/art/9253p.webp",
+    "banner": "/static/art/9253b.webp",
+    "trailer": "27OZc-ku6is",
+    "streams": {
+      "Crunchyroll": "https://www.crunchyroll.com/steinsgate",
+      "Bilibili TV": "https://www.bilibili.tv/en/media/37207"
+    }
+  },
+  {
+    "id": 116589,
+    "mal": 41457,
+    "title": "86 EIGHTY-SIX",
+    "romaji": "86: Eighty Six",
+    "native": "86－エイティシックス－",
+    "year": 2021,
+    "format": "TV",
+    "episodes": 11,
+    "score": 83,
+    "genres": [
+      "Action",
+      "Drama",
+      "Mecha",
+      "Sci-Fi"
+    ],
+    "studio": "A-1 Pictures",
+    "description": "A young officer takes command of a squadron whose very existence her country denies.",
+    "cover": "/static/art/116589p.webp",
+    "banner": "/static/art/116589b.webp",
+    "trailer": "VSdS29SDvn4",
+    "streams": {
+      "iQ": "https://www.iq.com/album/2aef2fzzzvp",
+      "Netflix": "https://www.netflix.com/title/81442047",
+      "Crunchyroll": "https://www.crunchyroll.com/series/GVDHX8DM5/86-eighty-six"
+    }
+  },
+  {
+    "id": 170942,
+    "mal": 57181,
+    "title": "Blue Box",
+    "romaji": "Ao no Hako",
+    "native": "アオのハコ",
+    "year": 2024,
+    "format": "ONA",
+    "episodes": 25,
+    "score": 81,
+    "genres": [
+      "Romance",
+      "Slice of Life",
+      "Sports"
+    ],
+    "studio": "Telecom Animation Film",
+    "description": "An aspiring badminton player suddenly finds himself sharing a home with the basketball star he admires.",
+    "cover": "/static/art/170942p.webp",
+    "banner": "/static/art/170942b.webp",
+    "trailer": "uvvYMBLY-w4",
+    "streams": {
+      "Netflix": "https://www.netflix.com/title/81663323"
+    }
+  },
+  {
+    "id": 1535,
+    "mal": 1535,
+    "title": "Death Note",
+    "romaji": "DEATH NOTE",
+    "native": "DEATH NOTE",
+    "year": 2006,
+    "format": "TV",
+    "episodes": 37,
+    "score": 84,
+    "genres": [
+      "Mystery",
+      "Psychological",
+      "Supernatural",
+      "Thriller"
+    ],
+    "studio": "MADHOUSE",
+    "description": "When Light finds a notebook that can kill anyone whose name he writes, his plan to end crime draws the attention of a brilliant detective.",
+    "cover": "/static/art/1535p.webp",
+    "banner": "/static/art/1535b.webp",
+    "trailer": "NlJZ-YgAt-c",
+    "streams": {
+      "Netflix": "https://www.netflix.com/title/70204970",
+      "Tubi TV": "https://tubitv.com/series/1630/death_note",
+      "Amazon Prime Video": "https://www.amazon.com/Death-Note/dp/B0B6RMGK8Z",
+      "YouTube": "https://youtube.com/playlist?list=PLDDFkfLheQ9hzlWtnCSla1DicLZkllriY",
+      "Hoopla": "https://www.hoopladigital.com/television/death-note-dubbed-season-1-mamoru-miyano/14733986",
+      "Crunchyroll": "https://www.crunchyroll.com/series/G6QWD3EE6"
+    }
+  },
+  {
+    "id": 130003,
+    "mal": 47917,
+    "title": "Bocchi the Rock!",
+    "romaji": "Bocchi the Rock!",
+    "native": "ぼっち・ざ・ろっく！",
+    "year": 2022,
+    "format": "TV",
+    "episodes": 12,
+    "score": 87,
+    "genres": [
+      "Comedy",
+      "Music",
+      "Slice of Life"
+    ],
+    "studio": "CloverWorks",
+    "description": "A shy guitarist who has only played in her bedroom gets a last-minute invitation to join a band.",
+    "cover": "/static/art/130003p.webp",
+    "banner": "/static/art/130003b.webp",
+    "trailer": "SyMMZF5zNW4",
+    "streams": {
+      "Crunchyroll": "https://beta.crunchyroll.com/series/GXJHM3P19",
+      "Bilibili TV": "https://www.bilibili.tv/en/media/2069564",
+      "Netflix": "https://www.netflix.com/title/81641170",
+      "YouTube": "https://www.youtube.com/@btr_anime_official"
+    }
+  }
+]
